@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик дел</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: var(--tg-theme-secondary-bg-color, #f0f0f0);
+            color: var(--tg-theme-text-color, #000000);
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>📅 Запланировать дело</h2>
+
+    <div class="form-group">
+        <label for="datetime">Выберите дату и время:</label>
+        <input type="datetime-local" id="datetime" required>
+    </div>
+
+    <div class="form-group">
+        <label for="task">Что нужно сделать?</label>
+        <textarea id="task" rows="4" placeholder="Например: Встреча с клиентом по проекту..." required></textarea>
+    </div>
+
+    <button onclick="submitData()">➕ Добавить в план</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Разворачиваем на весь экран
+
+        function submitData() {
+            const datetimeVal = document.getElementById('datetime').value;
+            const taskVal = document.getElementById('task').value.trim();
+
+            if (!datetimeVal || !taskVal) {
+                alert('Пожалуйста, заполните дату, время и описание задачи!');
+                return;
+            }
+
+            const payload = {
+                datetime: datetimeVal,
+                task: taskVal
+            };
+
+            // Отправляем данные обратно в бота
+            tg.sendData(JSON.stringify(payload));
+        }
+    </script>
+</body>
+</html>
